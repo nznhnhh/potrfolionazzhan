@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container {
+    width: 100%;
+    max-width: 1290px;
+    margin: 0 auto;
+    padding: 20px;
+   
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+ul {
+    list-style: none;
+    color: #4B5563;
+    margin-right: 550px;
+}
+ul :hover {
+    color: #e9696d;
+
+}
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 30px; /* регулируй размер */
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+    font-size: 18px;
+}
+.menu li a {
+    position: relative;
+}
+
+.menu li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: #e9696d;
+    transition: 0.3s;
+}
+
+.menu li a:hover::after {
+        width: 100%;
+}
+.menu li a {
+    transition: color 0.3s;
+}
+.hero {
+    padding: 96px 86px;
+
+}
+.hero-content {
+    display: flex;
+    align-items: flex-start; /* меняем с center на flex-start */
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap; /* для мобильных */
+}
+
+
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+    max-width: 768px; /* ограничиваем по макету */
+    height: 72px;
+    width: 100%; /* чтобы сжималось на маленьких экранах */
+}
+.location {
+    margin-top: 48px; /* расстояние от верхнего текста */
+    display: flex;
+    align-items: center; /* выравнивает иконку и текст по вертикали */
+    gap: 10px; /* расстояние между иконкой и текстом */
+    font-size: 16px;
+    color: #4B5563;
+}
+.about-me {
+    margin-top: 8px;
+}
+
+
+.hero-content {
+    display: flex;
+    align-items: flex-start;      /* выравнивание по верхнему краю */
+    justify-content: space-between;
+    gap: 48px;                     /* расстояние между колонками */
+    flex-wrap: wrap;   
+    margin-right: 60px;            /* для мобильных */
+}
+
+/* Левая колонка */
+.hero-text {
+    flex: 1;
+    min-width: 280px;
+    max-width: 768px;             /* по макету */
+}
+
+/* Правая колонка */
+.hero-photo-column {
+    width: 300px;                  /* шире фото + рамка */
+    height: 370px;                 /* фото + рамка + смещение тени */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;         /* фото справа */
+    position: relative;            /* для абсолютной тени */
+}
+
+/* фото с рамкой */
+.hero-photo-column img {
+    width: 230px;
+    height: 320px;
+    border: 8px solid var(--Gray-Default, rgba(255,255,255,1));
+    z-index: 2;
+}
+
+/* серый фон-тень */
+.hero-photo-column .photo-shadow {
+    position: absolute;
+    width: 230px;
+    height: 320px;
+    top: 15px;                     /* смещаем вниз */
+    right: -15px;                   /* смещаем вправо */
+    background: var(--Gray-200, rgba(229,231,235,1));
+    z-index: 1;
+}
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;        /* отступ сверху, чтобы не прилипало к локации */
+    font-weight: 500;
+    color: #4B5563;
+    margin-left: 5px;
+}
+
+.availability .dot {
+    width: 12px;
+    height: 12px;
+    background-color: #10B981;
+    border-radius: 50%;
+}
+.availability .dot {
+    width: 12px;
+    height: 12px;
+    background-color: #10B981;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+}
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    font-weight: 500;
+    color: #10B981;
+
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+    animation-delay: 0.5s; /* задержка появления */
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.availability span:last-child {
+    transition: transform 0.3s;
+}
+
+.availability:hover span:last-child {
+    transform: translateX(4px);
+}
+/* Общий класс для плавного появления */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s forwards;
+}
+
+/* Ключевые кадры */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Задержки для последовательного появления */
+.hero-text h1 { animation-delay: 0.2s; }
+.hero-text .about-me { animation-delay: 0.4s; }
+.hero-text .location { animation-delay: 0.6s; }
+.availability { animation-delay: 0.8s; }
+.hero-photo-column img { animation-delay: 1s; }
+.hero-photo-column .photo-shadow { animation-delay: 1.2s; }
+
+body {
+    background: radial-gradient(circle at center, #ff9a9e, #fad0c4, #fad0c4);
+}
